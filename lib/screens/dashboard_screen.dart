@@ -1,9 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 
 import '../theme/app_colors.dart';
 import '../widgets/activity_feed_card.dart';
 import '../widgets/floating_bottom_nav.dart';
 import '../widgets/today_stats_card.dart';
+import 'record_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -26,15 +28,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
       );
   }
 
-  void _onNavTap(int index) {
-    if (index == 0) {
-      setState(() => _currentIndex = 0);
-    } else if (index == 1) {
-      _showComingSoon('Halaman rekam lari');
-    } else {
-      _showComingSoon('Halaman komunitas');
-    }
+  void _openRecordScreen() {
+  Navigator.push(
+    context,
+    MaterialPageRoute(builder: (_) => const RecordScreen()),
+    );
   }
+
+  void _onNavTap(int index) {
+  if (index == 0) {
+    setState(() => _currentIndex = 0);
+  } else if (index == 1) {
+    _openRecordScreen();
+  } else {
+    _showComingSoon('Halaman komunitas');
+  }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +87,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 120),
         children: [
           TodayStatsCard(
-            onStartRun: () => _showComingSoon('Fitur rekam lari'),
+              onStartRun: _openRecordScreen,
           ),
           const SizedBox(height: 24),
           const Text(
